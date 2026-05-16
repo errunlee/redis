@@ -1,0 +1,34 @@
+import express from "express"
+import Redis from "ioredis"
+import { BANNER_KEY } from "./enums.js";
+
+
+const app = express();
+app.use(express.json())
+
+
+const redis = new Redis(process.env.REDIS_URL || "redis://localhost:6379")
+
+app.post('/banner', async (req, res) => {
+    await redis.set(BANNER_KEY, req.body.message || "hakuna_matata")
+    res.json({ msg: "received successfuly" })
+})
+
+app.get('/banner', async (req, res) => {
+    const message = await redis.get(BANNER_KEY)
+    res.json({ message })
+})
+
+app.delete('/banner', async (req, res) => {
+    const response = await res.delete(BANNER_KEY)
+    res.json({ message: "Deleted successfully" })
+})
+
+app.get('/banner/exists', async (req, res) => {
+    const exists = await redis.exists(BANNER_KEY)
+    res.json({ message: Boolean(exists) ? " Exists" : "Doesnt exist" })
+})
+
+app.listen(3000, () => {
+    console.log("listening")
+})

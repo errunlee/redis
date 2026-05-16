@@ -1,0 +1,57 @@
+# dependencies
+node_modules/
+
+# logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables
+.env
+.env.local
+.env.*.local
+
+# build files
+dist/
+build/
+.next/
+out/
+
+# cache
+.cache/
+.parcel-cache/
+coverage/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-data/
+mongo-data/
+redis-data/
+
+# Docker compose overrides
+docker-compose.override.yml
+
+# temporary files
+tmp/
+temp/
+
+# lock files (optional)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# TypeScript
+*.tsbuildinfo
+
+# misc
+*.pem
